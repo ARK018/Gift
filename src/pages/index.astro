@@ -1,0 +1,154 @@
+---
+import Hero from "../components/Hero.astro";
+import Navigation from "../components/Navigation.astro";
+import MagicalButton from "../components/MagicalButton.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Welcome to the Castle ✨">
+	<Navigation currentPage="/" />
+
+	<!-- Hero Section -->
+	<Hero recipientName="Wizard of the Day" />
+
+	<!-- A Very Magical Birthday Section -->
+	<section id="magical-birthday" class="relative py-24 px-4">
+		<div class="max-w-3xl mx-auto text-center">
+			<!-- Section Header -->
+			<div class="mb-12">
+				<span class="text-4xl mb-4 block">🎉</span>
+				<h2
+					class="font-harry text-4xl md:text-5xl text-gold glow-gold mb-4"
+				>
+					A Very Magical Birthday
+				</h2>
+			</div>
+
+			<!-- Text Block -->
+			<div class="magical-card p-8 md:p-12 mb-12">
+				<p class="text-lg md:text-xl text-cream leading-relaxed italic">
+					Somewhere between the ordinary and the extraordinary,<br />
+					you learned how to make moments brighter —<br />
+					not with spells,<br />
+					but with kindness, warmth, and that unmistakable smile.
+				</p>
+				<div class="my-8 flex items-center justify-center gap-4">
+					<div
+						class="h-px w-16 bg-gradient-to-r from-transparent to-[var(--color-gold)]"
+					>
+					</div>
+					<span class="text-gold">✨</span>
+					<div
+						class="h-px w-16 bg-gradient-to-l from-transparent to-[var(--color-gold)]"
+					>
+					</div>
+				</div>
+				<p class="text-xl md:text-2xl text-gold font-semibold">
+					Today, the magic comes back to you.
+				</p>
+			</div>
+
+			<!-- Navigation Cards -->
+			<h3 class="font-harry text-3xl text-parchment mb-8">
+				Explore the Castle
+			</h3>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+				<!-- Great Hall -->
+				<a
+					href="/gallery"
+					class="magical-card p-6 group cursor-pointer block"
+				>
+					<div
+						class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300"
+					>
+						🖼️
+					</div>
+					<h4 class="font-harry text-2xl text-gold mb-2">
+						The Great Hall
+					</h4>
+					<p class="text-parchment text-sm">
+						Moments framed in magic
+					</p>
+				</a>
+
+				<!-- Pensieve -->
+				<a
+					href="/pensieve"
+					class="magical-card p-6 group cursor-pointer block"
+				>
+					<div
+						class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300"
+					>
+						🧠
+					</div>
+					<h4 class="font-harry text-2xl text-gold mb-2">
+						The Pensieve
+					</h4>
+					<p class="text-parchment text-sm">
+						A memory worth reliving
+					</p>
+				</a>
+
+				<!-- Moving Portraits -->
+				<a
+					href="/portraits"
+					class="magical-card p-6 group cursor-pointer block"
+				>
+					<div
+						class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300"
+					>
+						🪞
+					</div>
+					<h4 class="font-harry text-2xl text-gold mb-2">
+						Moving Portraits
+					</h4>
+					<p class="text-parchment text-sm">
+						The portraits are watching
+					</p>
+				</a>
+
+				<!-- Daily Prophet -->
+				<a
+					href="/prophet"
+					class="magical-card p-6 group cursor-pointer block"
+				>
+					<div
+						class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300"
+					>
+						🗞️
+					</div>
+					<h4 class="font-harry text-2xl text-gold mb-2">
+						The Daily Prophet
+					</h4>
+					<p class="text-parchment text-sm">
+						More magic is on its way
+					</p>
+				</a>
+
+				<!-- Marauder's Map -->
+				<a
+					href="/map"
+					class="magical-card p-6 group cursor-pointer block md:col-span-2 lg:col-span-2"
+				>
+					<div
+						class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300"
+					>
+						🗺️
+					</div>
+					<h4 class="font-harry text-2xl text-gold mb-2">
+						Marauder's Map
+					</h4>
+					<p class="text-parchment text-sm">
+						The map knows where to go — unlock your surprises
+					</p>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer class="py-12 text-center text-parchment opacity-60">
+		<p class="text-sm">Made with ✨ magic and 💛 love</p>
+	</footer>
+</Layout>

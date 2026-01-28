@@ -1,0 +1,96 @@
+---
+import MagicalButton from "./MagicalButton.astro";
+
+interface Props {
+    recipientName?: string;
+}
+
+const { recipientName = "Wizard of the Day" } = Astro.props;
+---
+
+<section
+    class="relative min-h-screen flex flex-col items-center justify-center px-6 py-24 overflow-hidden"
+>
+    <!-- Main Content -->
+    <div class="relative z-10 text-center max-w-2xl mx-auto">
+        <!-- Small decorative element -->
+        <div class="mb-8 animate-fade-in-up opacity-0">
+            <span class="text-3xl opacity-70">🏰</span>
+        </div>
+
+        <!-- Main Heading -->
+        <h1
+            class="font-harry text-5xl md:text-6xl lg:text-7xl text-gold glow-gold mb-6 animate-fade-in-up opacity-0 delay-100 tracking-wide"
+        >
+            Welcome, {recipientName}
+        </h1>
+
+        <!-- Subheading -->
+        <p
+            class="text-lg md:text-xl text-parchment italic mb-10 animate-fade-in-up opacity-0 delay-200 tracking-wide"
+        >
+            Today, the castle whispers your name.
+        </p>
+
+        <!-- Decorative Divider -->
+        <div
+            class="flex items-center justify-center gap-6 mb-12 animate-fade-in-up opacity-0 delay-300"
+        >
+            <div
+                class="h-px w-20 md:w-32 bg-gradient-to-r from-transparent to-[var(--color-gold)] opacity-60"
+            >
+            </div>
+            <span class="text-gold text-lg opacity-80">✦</span>
+            <div
+                class="h-px w-20 md:w-32 bg-gradient-to-l from-transparent to-[var(--color-gold)] opacity-60"
+            >
+            </div>
+        </div>
+
+        <!-- Intro Paragraph -->
+        <div
+            class="text-base md:text-lg text-cream leading-relaxed mb-14 animate-fade-in-up opacity-0 delay-400 space-y-5 max-w-xl mx-auto"
+        >
+            <p class="opacity-90">
+                Dear <span class="text-gold font-medium">{recipientName}</span>,
+            </p>
+            <p class="opacity-85">
+                On this very special day, the doors of the castle open just for
+                you.
+                <br />
+                Candles rise, portraits stir, and magic hums softly in the walls.
+            </p>
+            <p class="text-parchment italic opacity-80 text-base">
+                This is not just a birthday.
+                <br />
+                It is a celebration of you — your laughter, your light, and the magic
+                you carry without ever trying.
+            </p>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="animate-fade-in-up opacity-0 delay-500">
+            <MagicalButton href="#magical-birthday">
+                Enter the Castle
+            </MagicalButton>
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div
+        class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40"
+    >
+        <svg
+            class="w-5 h-5 text-parchment"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+        >
+            <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+        </svg>
+    </div>
+</section>

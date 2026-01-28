@@ -1,0 +1,66 @@
+---
+import "../globals.css";
+
+interface Props {
+	title?: string;
+}
+
+const { title = "A Magical Birthday ✨" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!-- SEO Meta Tags -->
+		<meta
+			name="description"
+			content="A magical birthday celebration in the wizarding world"
+		/>
+		<meta name="theme-color" content="#0a0a1a" />
+
+		<title>{title}</title>
+	</head>
+	<body>
+		<!-- Magical Stars Background -->
+		<div class="stars-container" id="stars-container"></div>
+
+		<slot />
+
+		<script>
+			// Generate random stars
+			function createStars() {
+				const container = document.getElementById("stars-container");
+				if (!container) return;
+
+				const starCount = 100;
+
+				for (let i = 0; i < starCount; i++) {
+					const star = document.createElement("div");
+					star.className = "star";
+					star.style.left = Math.random() * 100 + "%";
+					star.style.top = Math.random() * 100 + "%";
+					star.style.animationDelay = Math.random() * 3 + "s";
+					star.style.width = Math.random() * 3 + 1 + "px";
+					star.style.height = star.style.width;
+					container.appendChild(star);
+				}
+			}
+
+			createStars();
+		</script>
+	</body>
+</html>

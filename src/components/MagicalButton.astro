@@ -1,0 +1,24 @@
+---
+interface Props {
+    href: string;
+    variant?: "primary" | "secondary";
+    class?: string;
+}
+
+const { href, variant = "primary", class: className = "" } = Astro.props;
+---
+
+{
+    variant === "primary" ? (
+        <a href={href} class={`btn-magical ${className}`}>
+            <slot />
+        </a>
+    ) : (
+        <a
+            href={href}
+            class={`inline-block px-6 py-3 border-2 border-[var(--color-gold)] text-[var(--color-gold)] rounded-full font-semibold transition-all duration-300 hover:bg-[var(--color-gold)] hover:text-[var(--color-bg-dark)] ${className}`}
+        >
+            <slot />
+        </a>
+    )
+}

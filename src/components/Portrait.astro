@@ -1,0 +1,95 @@
+---
+interface Props {
+    message: string;
+    imageSrc?: string;
+}
+
+const { message, imageSrc = "https://picsum.photos/300/400" } = Astro.props;
+---
+
+<div
+    class="portrait-container group relative cursor-pointer transform transition-all duration-500 hover:scale-105"
+    data-message={message}
+>
+    <!-- Portrait Frame -->
+    <div class="portrait-frame rounded-lg overflow-hidden">
+        <!-- Portrait Image -->
+        <div class="aspect-[3/4] bg-[var(--color-bg-card)] overflow-hidden">
+            <img
+                src={imageSrc}
+                alt="Magical Portrait"
+                class="w-full h-full object-cover sepia-[0.3] group-hover:sepia-0 transition-all duration-500"
+                loading="lazy"
+            />
+        </div>
+
+        <!-- Hover Glow Effect -->
+        <div
+            class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-gradient-to-t from-[var(--color-gold)]/20 to-transparent"
+        >
+        </div>
+
+        <!-- Click Indicator -->
+        <div
+            class="absolute bottom-4 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        >
+            <span class="text-gold text-sm animate-pulse">✨ Click me ✨</span>
+        </div>
+    </div>
+
+    <!-- Hidden Message Modal (shown on click) -->
+    <div
+        class="message-overlay hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    >
+        <div
+            class="magical-card max-w-md w-full p-8 text-center relative animate-fade-in-up"
+        >
+            <!-- Close Button -->
+            <button
+                class="close-message absolute top-4 right-4 text-parchment hover:text-gold transition-colors text-2xl"
+            >
+                ×
+            </button>
+
+            <!-- Message Content -->
+            <div class="mb-6">
+                <span class="text-4xl block mb-4">🪞</span>
+            </div>
+            <p class="text-xl text-gold font-semibold italic leading-relaxed">
+                "{message}"
+            </p>
+            <div class="mt-6">
+                <span class="text-2xl animate-twinkle">✨</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Add click handlers to all portraits
+    document.querySelectorAll(".portrait-container").forEach((portrait) => {
+        const overlay = portrait.querySelector(".message-overlay");
+        const closeBtn = portrait.querySelector(".close-message");
+
+        portrait.addEventListener("click", (e) => {
+            if (
+                !overlay?.classList.contains("hidden") &&
+                e.target === closeBtn
+            ) {
+                return;
+            }
+            overlay?.classList.remove("hidden");
+        });
+
+        closeBtn?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            overlay?.classList.add("hidden");
+        });
+
+        overlay?.addEventListener("click", (e) => {
+            if (e.target === overlay) {
+                overlay.classList.add("hidden");
+            }
+        });
+    });
+</script>

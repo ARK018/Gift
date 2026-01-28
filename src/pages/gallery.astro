@@ -1,0 +1,114 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navigation from "../components/Navigation.astro";
+import PhotoCard from "../components/PhotoCard.astro";
+
+// Photo data - replace with actual photos
+const photos = [
+    {
+        imageSrc: "https://picsum.photos/seed/magic1/400/500",
+        caption: "A cherished memory",
+        hoverCaption: "A moment worth keeping.",
+    },
+    {
+        imageSrc: "https://picsum.photos/seed/magic2/400/500",
+        caption: "Laughter echoes",
+        hoverCaption: "Magic, caught mid-spell.",
+    },
+    {
+        imageSrc: "https://picsum.photos/seed/magic3/400/500",
+        caption: "Pure joy",
+        hoverCaption: "This smile could light the Great Hall.",
+    },
+    {
+        imageSrc: "https://picsum.photos/seed/magic4/400/500",
+        caption: "Together always",
+        hoverCaption: "A moment worth keeping.",
+    },
+    {
+        imageSrc: "https://picsum.photos/seed/magic5/400/500",
+        caption: "Golden hour",
+        hoverCaption: "Magic, caught mid-spell.",
+    },
+    {
+        imageSrc: "https://picsum.photos/seed/magic6/400/500",
+        caption: "Celebration time",
+        hoverCaption: "This smile could light the Great Hall.",
+    },
+];
+---
+
+<Layout title="The Great Hall ✨">
+    <Navigation currentPage="/gallery" />
+
+    <main class="pt-24 pb-16 px-4 min-h-screen page-content">
+        <div class="max-w-6xl mx-auto">
+            <!-- Page Header -->
+            <header class="text-center mb-16">
+                <span class="text-5xl mb-6 block">🖼️</span>
+                <h1
+                    class="font-harry text-5xl md:text-6xl text-gold glow-gold mb-6"
+                >
+                    Moments Framed in Magic
+                </h1>
+                <p
+                    class="text-xl text-parchment max-w-2xl mx-auto leading-relaxed italic"
+                >
+                    These portraits do not merely show memories —<br />
+                    they remember them.
+                </p>
+                <p class="text-lg text-cream mt-4 max-w-xl mx-auto">
+                    Each smile, each glance, each captured second<br />
+                    has been enchanted to stay exactly as it felt.
+                </p>
+
+                <!-- Divider -->
+                <div class="flex items-center justify-center gap-4 mt-10">
+                    <div
+                        class="h-px w-24 bg-gradient-to-r from-transparent to-[var(--color-gold)]"
+                    >
+                    </div>
+                    <span class="text-gold text-xl">✨</span>
+                    <div
+                        class="h-px w-24 bg-gradient-to-l from-transparent to-[var(--color-gold)]"
+                    >
+                    </div>
+                </div>
+            </header>
+
+            <!-- Photo Grid -->
+            <div
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+            >
+                {
+                    photos.map((photo, index) => (
+                        <div
+                            class="animate-fade-in-up opacity-0"
+                            style={`animation-delay: ${index * 0.1}s`}
+                        >
+                            <PhotoCard
+                                imageSrc={photo.imageSrc}
+                                caption={photo.caption}
+                                hoverCaption={photo.hoverCaption}
+                            />
+                        </div>
+                    ))
+                }
+            </div>
+
+            <!-- Add More Photos Placeholder -->
+            <div class="text-center mt-12">
+                <p class="text-parchment italic opacity-60">
+                    ✨ More memories await... ✨
+                </p>
+            </div>
+
+            <!-- Navigation -->
+            <div class="text-center mt-16">
+                <a href="/pensieve" class="btn-magical">
+                    Visit the Pensieve 🧠
+                </a>
+            </div>
+        </div>
+    </main>
+</Layout>

@@ -1,0 +1,193 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navigation from "../components/Navigation.astro";
+import RiddleCard from "../components/RiddleCard.astro";
+
+// Gift riddles data
+const riddles = [
+    {
+        number: 1,
+        title: "Kitchen",
+        riddle: "Where mornings begin and warmth hums low,\nwhere cups are filled and comforts flow.\n\nSeek the place where hunger rests —\nyour first surprise awaits the test.",
+        answer: "Kitchen",
+    },
+    {
+        number: 2,
+        title: "Bedroom",
+        riddle: "Where dreams retreat at break of day,\nand moonlit thoughts refuse to stay.\n\nBeneath soft sheets or pillows near,\nsomething special waits right here.",
+        answer: "Bedroom",
+    },
+    {
+        number: 3,
+        title: "Wardrobe",
+        riddle: "I guard your secrets, colors, and style,\nopening wide with a knowing smile.\n\nAmong the things you wear so well,\na hidden treasure chose to dwell.",
+        answer: "Wardrobe / Closet",
+    },
+    {
+        number: 4,
+        title: "Study",
+        riddle: "Stories stacked and knowledge bound,\nsilent magic all around.\n\nLook where wisdom loves to stay —\nyour next reward hides that way.",
+        answer: "Bookshelf / Study Table",
+    },
+    {
+        number: 5,
+        title: "Mirror",
+        riddle: "I show you truth without disguise,\nstrength and beauty in your eyes.\n\nNot all reflections tell the same —\nlook closer now, and speak your name.",
+        answer: "Mirror / Dressing Table",
+    },
+    {
+        number: 6,
+        title: "Living Room",
+        riddle: "Where laughter echoes, voices meet,\nand tired feet find welcome seats.\n\nBeneath the place where stories blend,\nanother surprise waits — your friend.",
+        answer: "Living Room",
+    },
+];
+
+const finalClue = {
+    number: 7,
+    title: "The Final Gift",
+    riddle: "The greatest magic, it's been said,\nis love — not spells — that softly spreads.\n\nLook where hearts feel most at home…\nthe final gift is not alone.",
+    answer: "The Most Special Place ❤️",
+};
+---
+
+<Layout title="Marauder's Map ✨">
+    <Navigation currentPage="/map" />
+
+    <main class="pt-24 pb-16 px-4 min-h-screen page-content">
+        <div class="max-w-3xl mx-auto">
+            <!-- Page Header -->
+            <header class="text-center mb-12">
+                <span class="text-5xl mb-6 block animate-float">🗺️</span>
+                <h1
+                    class="font-harry text-5xl md:text-6xl text-gold glow-gold mb-6"
+                >
+                    The Map Knows Where to Go
+                </h1>
+
+                <!-- Opening Oath -->
+                <div class="magical-card p-8 mb-8">
+                    <p class="text-lg text-parchment mb-4">
+                        Before you begin, repeat quietly:
+                    </p>
+                    <p
+                        class="text-2xl md:text-3xl font-harry text-gold glow-gold leading-relaxed"
+                    >
+                        "I solemnly swear that I am ready for surprises."
+                    </p>
+                    <div class="mt-6 flex justify-center gap-2">
+                        <span class="text-xl animate-twinkle">✨</span>
+                        <span class="text-xl animate-twinkle delay-200">🪄</span
+                        >
+                        <span class="text-xl animate-twinkle delay-400">✨</span
+                        >
+                    </div>
+                </div>
+
+                <p class="text-lg text-cream opacity-80">
+                    The map will guide you —<br />
+                    but only if you trust it.
+                </p>
+
+                <!-- Divider -->
+                <div class="flex items-center justify-center gap-4 mt-10">
+                    <div
+                        class="h-px w-24 bg-gradient-to-r from-transparent to-[var(--color-gold)]"
+                    >
+                    </div>
+                    <span class="text-gold text-xl">🗝️</span>
+                    <div
+                        class="h-px w-24 bg-gradient-to-l from-transparent to-[var(--color-gold)]"
+                    >
+                    </div>
+                </div>
+            </header>
+
+            <!-- Riddle Cards -->
+            <div class="space-y-4 mb-8">
+                {
+                    riddles.map((riddle, index) => (
+                        <div
+                            class="animate-fade-in-up opacity-0"
+                            style={`animation-delay: ${index * 0.1}s`}
+                        >
+                            <RiddleCard
+                                number={riddle.number}
+                                title={riddle.title}
+                                riddle={riddle.riddle}
+                                answer={riddle.answer}
+                            />
+                        </div>
+                    ))
+                }
+            </div>
+
+            <!-- Final Clue - Special Styling -->
+            <div
+                class="animate-fade-in-up opacity-0"
+                style="animation-delay: 0.7s"
+            >
+                <div class="relative">
+                    <div
+                        class="absolute -inset-1 bg-gradient-to-r from-[var(--color-gold)] via-[var(--color-maroon)] to-[var(--color-gold)] rounded-xl opacity-30 blur-sm"
+                    >
+                    </div>
+                    <div class="relative">
+                        <RiddleCard
+                            number={finalClue.number}
+                            title={finalClue.title}
+                            riddle={finalClue.riddle}
+                            answer={finalClue.answer}
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Closing Message -->
+            <div
+                id="final-message"
+                class="magical-card p-8 md:p-12 mt-12 text-center"
+            >
+                <div class="mb-6">
+                    <span class="text-4xl">🪄</span>
+                </div>
+                <h3 class="font-harry text-3xl text-gold glow-gold mb-6">
+                    The Map Is Quiet Now
+                </h3>
+                <p class="text-lg text-cream leading-relaxed mb-4">
+                    But the magic doesn't end here.
+                </p>
+                <p class="text-lg text-parchment italic leading-relaxed mb-6">
+                    You carry it —<br />
+                    in your smile,<br />
+                    in your kindness,<br />
+                    in the way you make ordinary days feel enchanted.
+                </p>
+
+                <!-- Divider -->
+                <div class="flex items-center justify-center gap-4 my-8">
+                    <div
+                        class="h-px w-16 bg-gradient-to-r from-transparent to-[var(--color-gold)]"
+                    >
+                    </div>
+                    <span class="text-gold">⚡</span>
+                    <div
+                        class="h-px w-16 bg-gradient-to-l from-transparent to-[var(--color-gold)]"
+                    >
+                    </div>
+                </div>
+
+                <p class="text-3xl font-harry text-gold glow-gold mb-4">
+                    Mischief Managed.
+                </p>
+
+                <p class="text-2xl text-gold mt-6">Happy Birthday! 🪄💛</p>
+            </div>
+
+            <!-- Navigation -->
+            <div class="text-center mt-16">
+                <a href="/" class="btn-magical"> Return to the Castle 🏰 </a>
+            </div>
+        </div>
+    </main>
+</Layout>

@@ -1,0 +1,56 @@
+---
+interface Props {
+    imageSrc?: string;
+    caption?: string;
+    hoverCaption?: string;
+}
+
+const {
+    imageSrc = "https://picsum.photos/400/500",
+    caption = "A magical moment",
+    hoverCaption = "A moment worth keeping.",
+} = Astro.props;
+---
+
+<div
+    class="group relative overflow-hidden rounded-lg portrait-frame cursor-pointer transition-all duration-500 hover:scale-105"
+>
+    <!-- Photo -->
+    <div class="aspect-[4/5] bg-[var(--color-bg-card)] overflow-hidden">
+        <img
+            src={imageSrc}
+            alt={caption}
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            loading="lazy"
+        />
+    </div>
+
+    <!-- Default Caption -->
+    <div
+        class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent"
+    >
+        <p
+            class="text-cream text-sm italic opacity-80 group-hover:opacity-0 transition-opacity duration-300"
+        >
+            {caption}
+        </p>
+    </div>
+
+    <!-- Hover Caption -->
+    <div
+        class="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300"
+    >
+        <div class="text-center p-6">
+            <span class="text-3xl mb-4 block">✨</span>
+            <p class="text-gold text-lg font-semibold italic">
+                "{hoverCaption}"
+            </p>
+        </div>
+    </div>
+
+    <!-- Magical Shimmer Effect -->
+    <div
+        class="absolute inset-0 animate-shimmer opacity-0 group-hover:opacity-100 pointer-events-none"
+    >
+    </div>
+</div>

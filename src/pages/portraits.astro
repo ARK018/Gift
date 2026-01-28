@@ -1,0 +1,110 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navigation from "../components/Navigation.astro";
+import Portrait from "../components/Portrait.astro";
+
+// Portrait messages
+const portraits = [
+    {
+        message: "You make magic look effortless.",
+        imageSrc: "https://picsum.photos/seed/portrait1/300/400",
+    },
+    {
+        message: "You were never ordinary — you just forgot sometimes.",
+        imageSrc: "https://picsum.photos/seed/portrait2/300/400",
+    },
+    {
+        message: "Every room feels warmer when you're in it.",
+        imageSrc: "https://picsum.photos/seed/portrait3/300/400",
+    },
+    {
+        message: "This world is kinder because you exist.",
+        imageSrc: "https://picsum.photos/seed/portrait4/300/400",
+    },
+    {
+        message: "Some spells don't need words. You are one of them.",
+        imageSrc: "https://picsum.photos/seed/portrait5/300/400",
+    },
+    {
+        message: "Your laughter is the best kind of magic.",
+        imageSrc: "https://picsum.photos/seed/portrait6/300/400",
+    },
+];
+---
+
+<Layout title="Moving Portraits ✨">
+    <Navigation currentPage="/portraits" />
+
+    <main class="pt-24 pb-16 px-4 min-h-screen page-content">
+        <div class="max-w-6xl mx-auto">
+            <!-- Page Header -->
+            <header class="text-center mb-16">
+                <span class="text-5xl mb-6 block animate-float">🪞</span>
+                <h1
+                    class="font-harry text-5xl md:text-6xl text-gold glow-gold mb-6"
+                >
+                    The Portraits Are Watching
+                </h1>
+                <p
+                    class="text-xl text-parchment max-w-2xl mx-auto leading-relaxed italic mb-4"
+                >
+                    The portraits around you have secrets to share.
+                </p>
+                <p class="text-lg text-cream opacity-80">
+                    Click gently.<br />
+                    Some speak softly.<br />
+                    Some glow when you least expect it.
+                </p>
+
+                <!-- Divider -->
+                <div class="flex items-center justify-center gap-4 mt-10">
+                    <div
+                        class="h-px w-24 bg-gradient-to-r from-transparent to-[var(--color-gold)]"
+                    >
+                    </div>
+                    <span class="text-gold text-xl animate-twinkle">✨</span>
+                    <div
+                        class="h-px w-24 bg-gradient-to-l from-transparent to-[var(--color-gold)]"
+                    >
+                    </div>
+                </div>
+            </header>
+
+            <!-- Portrait Grid -->
+            <div
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10"
+            >
+                {
+                    portraits.map((portrait, index) => (
+                        <div
+                            class="animate-fade-in-up opacity-0"
+                            style={`animation-delay: ${index * 0.15}s`}
+                        >
+                            <Portrait
+                                message={portrait.message}
+                                imageSrc={portrait.imageSrc}
+                            />
+                        </div>
+                    ))
+                }
+            </div>
+
+            <!-- Hint -->
+            <div class="text-center mt-12">
+                <p
+                    class="text-parchment italic text-sm animate-pulse opacity-60"
+                >
+                    ✨ Each portrait holds a message... touch them to listen ✨
+                </p>
+            </div>
+
+            <!-- Navigation -->
+            <div class="text-center mt-16 flex flex-wrap justify-center gap-4">
+                <a href="/pensieve" class="btn-magical">
+                    ← Visit the Pensieve
+                </a>
+                <a href="/prophet" class="btn-magical"> Read the Prophet 🗞️ </a>
+            </div>
+        </div>
+    </main>
+</Layout>

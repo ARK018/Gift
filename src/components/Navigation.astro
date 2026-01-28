@@ -1,0 +1,40 @@
+---
+interface Props {
+    currentPage?: string;
+}
+
+const { currentPage = "" } = Astro.props;
+
+const navLinks = [
+    { href: "/", label: "Castle", icon: "🏰" },
+    { href: "/gallery", label: "Great Hall", icon: "🖼️" },
+    { href: "/pensieve", label: "Pensieve", icon: "🧠" },
+    { href: "/portraits", label: "Portraits", icon: "🪞" },
+    { href: "/prophet", label: "Prophet", icon: "🗞️" },
+    { href: "/map", label: "Map", icon: "🗺️" },
+];
+---
+
+<nav
+    class="fixed top-0 left-0 right-0 z-50 px-4 py-3 bg-[rgba(10,10,26,0.9)] backdrop-blur-md border-b border-[rgba(212,175,55,0.2)]"
+>
+    <div
+        class="max-w-6xl mx-auto flex items-center justify-center gap-2 md:gap-6"
+    >
+        {
+            navLinks.map((link) => (
+                <a
+                    href={link.href}
+                    class={`flex items-center gap-1 md:gap-2 px-2 md:px-4 py-2 rounded-full text-sm md:text-base transition-all duration-300 ${
+                        currentPage === link.href
+                            ? "bg-[var(--color-gold)] text-[var(--color-bg-dark)] font-semibold"
+                            : "text-[var(--color-parchment)] hover:text-[var(--color-gold)] hover:bg-[rgba(212,175,55,0.1)]"
+                    }`}
+                >
+                    <span class="text-lg">{link.icon}</span>
+                    <span class="hidden sm:inline">{link.label}</span>
+                </a>
+            ))
+        }
+    </div>
+</nav>

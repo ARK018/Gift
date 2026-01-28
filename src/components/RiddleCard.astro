@@ -1,0 +1,100 @@
+---
+interface Props {
+    number: number;
+    title: string;
+    riddle: string;
+    answer: string;
+}
+
+const { number, title, riddle, answer } = Astro.props;
+---
+
+<div class="riddle-card magical-card overflow-hidden" data-answer={answer}>
+    <!-- Header - Always Visible -->
+    <button
+        class="riddle-header w-full p-6 text-left flex items-center justify-between gap-4 transition-colors hover:bg-[rgba(212,175,55,0.05)]"
+    >
+        <div class="flex items-center gap-4">
+            <span
+                class="flex-shrink-0 w-10 h-10 rounded-full bg-[var(--color-gold)] text-[var(--color-bg-dark)] flex items-center justify-center font-bold text-lg"
+            >
+                {number}
+            </span>
+            <div>
+                <h3 class="font-harry text-2xl text-gold">{title}</h3>
+            </div>
+        </div>
+        <span
+            class="riddle-icon text-gold text-2xl transition-transform duration-300"
+        >
+            🔮
+        </span>
+    </button>
+
+    <!-- Expandable Content -->
+    <div class="riddle-content hidden">
+        <div class="px-6 pb-6">
+            <!-- Divider -->
+            <div
+                class="h-px bg-gradient-to-r from-transparent via-[var(--color-gold)] to-transparent opacity-30 mb-6"
+            >
+            </div>
+
+            <!-- Riddle Text -->
+            <div class="text-center mb-6">
+                <p
+                    class="text-lg text-cream italic leading-relaxed whitespace-pre-line"
+                >
+                    {riddle}
+                </p>
+            </div>
+
+            <!-- Reveal Answer Button -->
+            <div class="text-center">
+                <button
+                    class="reveal-answer px-6 py-3 border-2 border-[var(--color-gold)] text-gold rounded-full transition-all duration-300 hover:bg-[var(--color-gold)] hover:text-[var(--color-bg-dark)]"
+                >
+                    ✨ Reveal the Answer ✨
+                </button>
+            </div>
+
+            <!-- Answer (Hidden by default) -->
+            <div
+                class="answer-reveal hidden mt-6 p-4 bg-[rgba(212,175,55,0.1)] rounded-lg text-center"
+            >
+                <p class="text-sm text-parchment mb-2">Your gift awaits at:</p>
+                <p class="text-2xl text-gold font-bold">{answer}</p>
+                <p class="text-xs text-parchment mt-2 opacity-60">
+                    🎁 Go find it! 🎁
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Toggle riddle expansion
+    document.querySelectorAll(".riddle-header").forEach((header) => {
+        header.addEventListener("click", () => {
+            const card = header.closest(".riddle-card");
+            const content = card?.querySelector(".riddle-content");
+            const icon = card?.querySelector(".riddle-icon");
+
+            content?.classList.toggle("hidden");
+            icon?.classList.toggle("rotate-180");
+        });
+    });
+
+    // Reveal answer
+    document.querySelectorAll(".reveal-answer").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const card = btn.closest(".riddle-card");
+            const answer = card?.querySelector(".answer-reveal");
+
+            answer?.classList.toggle("hidden");
+            btn.textContent = answer?.classList.contains("hidden")
+                ? "✨ Reveal the Answer ✨"
+                : "🙈 Hide the Answer 🙈";
+        });
+    });
+</script>

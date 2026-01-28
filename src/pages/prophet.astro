@@ -1,0 +1,140 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navigation from "../components/Navigation.astro";
+---
+
+<Layout title="The Daily Prophet ✨">
+    <Navigation currentPage="/prophet" />
+
+    <main class="pt-24 pb-16 px-4 min-h-screen page-content">
+        <div class="max-w-4xl mx-auto">
+            <!-- Newspaper Header -->
+            <header class="text-center mb-8">
+                <div class="parchment p-8 md:p-12 rounded-lg">
+                    <!-- Newspaper Masthead -->
+                    <div
+                        class="border-b-4 border-double border-[#3d2914] pb-6 mb-6"
+                    >
+                        <h1
+                            class="font-harry text-4xl md:text-6xl text-[#3d2914] mb-2"
+                        >
+                            The Daily Prophet
+                        </h1>
+                        <p class="text-sm text-[#5c4a32] italic">
+                            The Wizarding World's Most Trusted News Source
+                        </p>
+                        <p class="text-xs text-[#5c4a32] mt-2">
+                            Special Birthday Edition ✨
+                        </p>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <div class="mb-8">
+                        <h2
+                            class="font-harry text-3xl md:text-5xl text-[#3d2914] mb-4 leading-tight"
+                        >
+                            More Magic Is On Its Way
+                        </h2>
+                        <div class="h-1 w-24 mx-auto bg-[#3d2914] opacity-30">
+                        </div>
+                    </div>
+
+                    <!-- Article Body -->
+                    <div
+                        class="text-left max-w-2xl mx-auto space-y-4 text-[#3d2914]"
+                    >
+                        <p
+                            class="text-lg leading-relaxed first-letter:text-4xl first-letter:font-bold first-letter:float-left first-letter:mr-2"
+                        >
+                            The castle never sleeps, and neither does the magic
+                            prepared for you.
+                        </p>
+                        <p class="text-base leading-relaxed">
+                            Sources close to the celebration have confirmed that
+                            additional surprises are currently being prepared by
+                            a team of dedicated well-wishers.
+                        </p>
+                        <p class="text-base leading-relaxed font-semibold">
+                            New memories. New surprises. New reasons to smile.
+                        </p>
+                    </div>
+
+                    <!-- Decorative Image Placeholder -->
+                    <div
+                        class="my-8 border-4 border-[#3d2914] p-2 max-w-md mx-auto"
+                    >
+                        <div
+                            class="bg-[#c4b498] aspect-video flex items-center justify-center"
+                        >
+                            <div class="text-center">
+                                <span class="text-4xl">📰</span>
+                                <p class="text-sm text-[#5c4a32] mt-2 italic">
+                                    Exclusive photograph coming soon
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Teaser -->
+                    <div class="border-t-2 border-[#3d2914] pt-6 mt-6">
+                        <p class="text-lg italic text-[#5c4a32] font-semibold">
+                            "Check back soon… the story isn't over yet."
+                        </p>
+                        <p class="text-xs text-[#5c4a32] mt-4">
+                            — Your Secret Admirers
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stay Tuned Section -->
+            <div class="magical-card p-8 text-center mb-12">
+                <span class="text-4xl mb-4 block animate-float">🔮</span>
+                <h3 class="font-harry text-3xl text-gold mb-4">Stay Tuned</h3>
+                <p class="text-parchment mb-6">
+                    More magical content is being prepared...
+                </p>
+
+                <!-- Optional: Countdown Placeholder -->
+                <div class="flex justify-center gap-4 mb-6">
+                    <div class="magical-card p-4 min-w-[70px]">
+                        <div class="text-2xl text-gold font-bold">??</div>
+                        <div class="text-xs text-parchment">Days</div>
+                    </div>
+                    <div class="magical-card p-4 min-w-[70px]">
+                        <div class="text-2xl text-gold font-bold">??</div>
+                        <div class="text-xs text-parchment">Hours</div>
+                    </div>
+                    <div class="magical-card p-4 min-w-[70px]">
+                        <div class="text-2xl text-gold font-bold">??</div>
+                        <div class="text-xs text-parchment">Min</div>
+                    </div>
+                </div>
+
+                <!-- Blurred Teaser -->
+                <div class="relative overflow-hidden rounded-lg">
+                    <div
+                        class="blur-lg opacity-50 text-gold text-lg p-8 bg-[var(--color-bg-card)]"
+                    >
+                        Something wonderful is coming...
+                    </div>
+                    <div
+                        class="absolute inset-0 flex items-center justify-center"
+                    >
+                        <span class="text-gold animate-pulse"
+                            >🔮 Coming Soon 🔮</span
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="text-center flex flex-wrap justify-center gap-4">
+                <a href="/portraits" class="btn-magical">
+                    ← Visit the Portraits
+                </a>
+                <a href="/map" class="btn-magical"> Open the Map 🗺️ </a>
+            </div>
+        </div>
+    </main>
+</Layout>

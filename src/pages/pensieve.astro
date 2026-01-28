@@ -1,0 +1,121 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navigation from "../components/Navigation.astro";
+---
+
+<Layout title="The Pensieve ✨">
+    <Navigation currentPage="/pensieve" />
+
+    <main class="pt-24 pb-16 px-4 min-h-screen page-content">
+        <div class="max-w-4xl mx-auto">
+            <!-- Page Header -->
+            <header class="text-center mb-16">
+                <span class="text-5xl mb-6 block animate-float">🧠</span>
+                <h1
+                    class="font-harry text-5xl md:text-6xl text-gold glow-gold mb-6"
+                >
+                    A Memory Worth Reliving
+                </h1>
+            </header>
+
+            <!-- Before Video Text -->
+            <div class="magical-card p-8 md:p-12 mb-12 text-center">
+                <p class="text-xl text-cream leading-relaxed italic mb-4">
+                    Some moments are too precious for words alone.
+                </p>
+                <p class="text-lg text-parchment leading-relaxed">
+                    Dip into this memory —<br />
+                    let it remind you of how loved you are,<br />
+                    how celebrated,<br />
+                    and how deeply you are cherished.
+                </p>
+
+                <!-- Decorative -->
+                <div class="flex items-center justify-center gap-4 mt-8">
+                    <span class="text-2xl animate-twinkle">✨</span>
+                    <span class="text-2xl animate-twinkle delay-200">💫</span>
+                    <span class="text-2xl animate-twinkle delay-400">✨</span>
+                </div>
+            </div>
+
+            <!-- Video Container -->
+            <div class="relative mb-12">
+                <!-- Decorative Frame -->
+                <div
+                    class="absolute -inset-4 border-2 border-[var(--color-gold)] rounded-2xl opacity-30"
+                >
+                </div>
+                <div
+                    class="absolute -inset-2 border border-[var(--color-gold)] rounded-xl opacity-50"
+                >
+                </div>
+
+                <!-- Video Placeholder -->
+                <div
+                    class="relative bg-[var(--color-bg-card)] rounded-lg overflow-hidden aspect-video flex items-center justify-center"
+                >
+                    <!-- Replace this with actual video embed -->
+                    <div class="text-center p-8">
+                        <div class="text-6xl mb-6 animate-float">🎬</div>
+                        <p class="text-parchment text-lg mb-4">
+                            Your special video memory
+                        </p>
+                        <p class="text-cream text-sm opacity-60">
+                            Replace this placeholder with your video embed<br />
+                            (YouTube, Vimeo, or direct video file)
+                        </p>
+
+                        <!-- Example video embed syntax -->
+                        <!-- 
+            <video controls class="w-full h-full object-cover">
+              <source src="/path-to-video.mp4" type="video/mp4" />
+            </video>
+            -->
+
+                        <!-- Or for YouTube -->
+                        <!--
+            <iframe 
+              class="w-full h-full absolute inset-0"
+              src="https://www.youtube.com/embed/VIDEO_ID" 
+              frameborder="0" 
+              allowfullscreen
+            ></iframe>
+            -->
+                    </div>
+                </div>
+
+                <!-- Magical Glow Effect -->
+                <div
+                    class="absolute inset-0 rounded-lg glow-purple opacity-20 pointer-events-none"
+                >
+                </div>
+            </div>
+
+            <!-- After Video Text -->
+            <div class="magical-card p-8 md:p-12 text-center">
+                <p class="text-xl text-gold font-semibold mb-4">
+                    Memories fade only when we stop returning to them.
+                </p>
+                <p class="text-lg text-cream leading-relaxed italic">
+                    This one will always be here —<br />
+                    waiting for you.
+                </p>
+
+                <!-- Decorative Star -->
+                <div class="mt-8">
+                    <span class="text-3xl animate-pulse-glow inline-block"
+                        >🌟</span
+                    >
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="text-center mt-16 flex flex-wrap justify-center gap-4">
+                <a href="/gallery" class="btn-magical"> ← Back to Gallery </a>
+                <a href="/portraits" class="btn-magical">
+                    Visit the Portraits 🪞
+                </a>
+            </div>
+        </div>
+    </main>
+</Layout>
